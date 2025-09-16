@@ -215,10 +215,10 @@ backend:
 
   - task: "Horoscopes API"
     implemented: true
-    working: true
+    working: false
     file: "/app/app/api/[[...path]]/route.js"
-    stuck_count: 0
-    priority: "low"
+    stuck_count: 1
+    priority: "high"
     needs_retesting: false
     status_history:
       - working: "NA"
@@ -227,6 +227,9 @@ backend:
       - working: true
         agent: "testing"
         comment: "✅ Horoscopes API working correctly. GET returns horoscopes by date. POST creates new horoscopes with detailed content (general, love, career, health, finance, lucky numbers/colors). Single sign retrieval working."
+      - working: false
+        agent: "testing"
+        comment: "🚨 CRITICAL: External URL returns HTTP 502 for /api/horoscopes/*. Internal localhost works perfectly (tested /api/horoscopes/koc returns full horoscope data). This explains user's 'horoscope clicking on homepage doesn't work' report. Issue is ingress routing."
 
 frontend:
   # Frontend testing not required for this task
