@@ -30,6 +30,7 @@ import {
   Save,
   X
 } from 'lucide-react';
+import apiClient from '../../lib/api-client';
 
 // Turkish zodiac signs for horoscopes
 const ZODIAC_SIGNS = [
