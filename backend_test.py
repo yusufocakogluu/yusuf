@@ -46,17 +46,23 @@ class NewsAPITester:
         
         try:
             if method == "GET":
-                response = requests.get(url, headers=default_headers, timeout=30)
+                response = requests.get(url, headers=default_headers, timeout=10)
             elif method == "POST":
-                response = requests.post(url, json=data, headers=default_headers, timeout=30)
+                response = requests.post(url, json=data, headers=default_headers, timeout=10)
             elif method == "PUT":
-                response = requests.put(url, json=data, headers=default_headers, timeout=30)
+                response = requests.put(url, json=data, headers=default_headers, timeout=10)
             elif method == "DELETE":
-                response = requests.delete(url, headers=default_headers, timeout=30)
+                response = requests.delete(url, headers=default_headers, timeout=10)
             else:
                 raise ValueError(f"Unsupported method: {method}")
                 
             return response
+        except requests.exceptions.Timeout:
+            print(f"Timeout error for {method} {url}")
+            return None
+        except requests.exceptions.ConnectionError:
+            print(f"Connection error for {method} {url}")
+            return None
         except requests.exceptions.RequestException as e:
             print(f"Request error for {method} {url}: {e}")
             return None
