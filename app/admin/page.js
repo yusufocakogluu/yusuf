@@ -131,17 +131,31 @@ export default function AdminPanel() {
         body: JSON.stringify(loginForm),
       });
 
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setLoginLoading(true);
+
+    try {
+      const response = await makeApiCall('auth/login', {
+        method: 'POST',
+        body: JSON.stringify(loginForm),
+      });
+
       if (response.ok) {
         const data = await response.json();
         localStorage.setItem('admin_token', data.token);
         setUser(data.user);
         setIsAuthenticated(true);
       } else {
-        const error = await response.json();
-        alert(error.error || 'Giriş başarısız');
+        const errorData = await response.json().catch(() => ({ error: 'Server error' }));
+        const errorMessage = `Giriş başarısız: ${errorData.error || 'Bilinmeyen hata'} (HTTP ${response.status})`;
+        alert(errorMessage);
+        console.error('Login failed:', response.status, response.statusText, errorData);
       }
     } catch (error) {
-      alert('Bir hata oluştu');
+      const errorMessage = `Bağlantı hatası: ${error.message}. API endpoint'ine erişilemiyor.`;
+      alert(errorMessage);
+      console.error('Network error:', error);
     } finally {
       setLoginLoading(false);
     }
