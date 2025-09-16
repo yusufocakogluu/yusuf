@@ -98,61 +98,18 @@ export default function AdminPanel() {
     }
   };
 
-  // API helper function
-  const makeApiCall = async (endpoint, options = {}) => {
-    // Try production URL first, fallback to localhost if needed
-    const baseUrls = [
-      '', // Relative URL (production)
-      'http://localhost:3000' // Localhost fallback
-    ];
-    
-    for (const baseUrl of baseUrls) {
-      try {
-        const url = `${baseUrl}/api/${endpoint}`;
-        
-        const response = await fetch(url, {
-          ...options,
-          headers: {
-            'Content-Type': 'application/json',
-            ...options.headers
-          }
-        });
-        
-        return response;
-      } catch (error) {
-        console.error(`API call failed for ${baseUrl}:`, error);
-        // Continue to next URL
-      }
-    }
-    
-    throw new Error('All API endpoints failed');
-  };
-
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoginLoading(true);
 
     try {
-      const response = await makeApiCall('auth/login', {
-        method: 'POST',
-        body: JSON.stringify(loginForm),
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        localStorage.setItem('admin_token', data.token);
-        setUser(data.user);
-        setIsAuthenticated(true);
-      } else {
-        const errorData = await response.json().catch(() => ({ error: 'Server error' }));
-        const errorMessage = `Giriş başarısız: ${errorData.error || 'Bilinmeyen hata'} (HTTP ${response.status})`;
-        alert(errorMessage);
-        console.error('Login failed:', response.status, response.statusText, errorData);
-      }
+      const data = await apiClient.login(loginForm.username, loginForm.password);
+      localStorage.setItem('admin_token', data.token);
+      setUser(data.user);
+      setIsAuthenticated(true);
     } catch (error) {
-      const errorMessage = `Bağlantı hatası: ${error.message}. API endpoint'ine erişilemiyor.`;
-      alert(errorMessage);
-      console.error('Network error:', error);
+      alert(error.message);
+      console.error('Login error:', error);
     } finally {
       setLoginLoading(false);
     }
