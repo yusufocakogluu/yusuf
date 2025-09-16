@@ -241,10 +241,15 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus: []
-  stuck_tasks: []
+  current_focus:
+    - "External URL API Routing Fix"
+    - "Kubernetes Ingress Configuration"
+  stuck_tasks:
+    - "Authentication API"
+    - "Horoscopes API"
+    - "All Homepage API Endpoints"
   test_all: false
-  test_priority: "high_first"
+  test_priority: "stuck_first"
 
 agent_communication:
   - agent: "testing"
