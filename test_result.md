@@ -107,9 +107,9 @@ user_problem_statement: "Test the backend API of the Turkish news platform 'Değ
 backend:
   - task: "Authentication API"
     implemented: true
-    working: true
+    working: false
     file: "/app/app/api/[[...path]]/route.js"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
     needs_retesting: false
     status_history:
@@ -119,6 +119,9 @@ backend:
       - working: true
         agent: "testing"
         comment: "✅ Authentication API working correctly. Login with admin/admin123 successful, returns JWT token. Auth middleware working for protected endpoints. Invalid credentials properly rejected with 401."
+      - working: false
+        agent: "testing"
+        comment: "🚨 CRITICAL: External URL returns HTTP 502 Bad Gateway for /api/auth/login. Internal localhost works perfectly (admin/admin123 login successful). Issue is Kubernetes ingress routing, not the API code. This explains user's 'admin login completely broken' report."
 
   - task: "News API"
     implemented: true
