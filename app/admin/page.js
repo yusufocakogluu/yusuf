@@ -97,19 +97,37 @@ export default function AdminPanel() {
     }
   };
 
+  // API helper function
+  const makeApiCall = async (endpoint, options = {}) => {
+    const baseUrl = process.env.NODE_ENV === 'development' 
+      ? '' 
+      : '';  // Keep relative for production
+      
+    const url = `${baseUrl}/api/${endpoint}`;
+    
+    try {
+      const response = await fetch(url, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          ...options.headers
+        }
+      });
+      
+      return response;
+    } catch (error) {
+      console.error('API call failed:', error);
+      throw error;
+    }
+  };
+
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoginLoading(true);
 
     try {
-      // Use localhost for API calls in production due to routing issues
-      const apiUrl = window.location.hostname === 'localhost' 
-        ? '/api/auth/login' 
-        : 'http://localhost:3000/api/auth/login';
-        
-      const response = await fetch(apiUrl, {
+      const response = await makeApiCall('auth/login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(loginForm),
       });
 
