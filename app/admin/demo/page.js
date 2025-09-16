@@ -256,9 +256,9 @@ export default function AdminDemo() {
           <TabsContent value="categories" className="space-y-6">
             <div className="flex justify-between items-center">
               <h2 className="text-2xl font-bold">Kategori Yönetimi</h2>
-              <Button disabled>
+              <Button onClick={() => alert('Demo: Yeni kategori formu açılacak')}>
                 <Plus className="h-4 w-4 mr-2" />
-                Yeni Kategori (Demo)
+                Yeni Kategori
               </Button>
             </div>
 
