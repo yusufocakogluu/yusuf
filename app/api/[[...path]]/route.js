@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import { v4 as uuidv4 } from 'uuid';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { generateDailyHoroscope, generateAllDailyHoroscopes } from '../../../lib/horoscope-ai.js';
 
 // MongoDB connection
 const connectDB = async () => {
