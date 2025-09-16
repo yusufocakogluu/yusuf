@@ -315,10 +315,10 @@ export default function AdminDemo() {
                         </div>
                       </div>
                       <div className="flex gap-2">
-                        <Button variant="outline" size="sm" disabled>
+                        <Button variant="outline" size="sm" onClick={() => alert('Demo: Yazar düzenleme formu açılacak')}>
                           <Edit className="h-4 w-4" />
                         </Button>
-                        <Button variant="outline" size="sm" disabled>
+                        <Button variant="outline" size="sm" onClick={() => alert('Demo: Yazar silinecek')}>
                           <Trash2 className="h-4 w-4" />
                         </Button>
                       </div>
