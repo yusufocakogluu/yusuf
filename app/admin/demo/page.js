@@ -207,9 +207,9 @@ export default function AdminDemo() {
           <TabsContent value="news" className="space-y-6">
             <div className="flex justify-between items-center">
               <h2 className="text-2xl font-bold">Haber Yönetimi</h2>
-              <Button disabled>
+              <Button onClick={() => alert('Demo modda form açılacak (geliştirme aşamasında)')}>
                 <Plus className="h-4 w-4 mr-2" />
-                Yeni Haber (Demo)
+                Yeni Haber
               </Button>
             </div>
 
