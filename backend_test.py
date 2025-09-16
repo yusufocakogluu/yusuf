@@ -10,8 +10,8 @@ import sys
 from datetime import datetime, timedelta
 import os
 
-# Get base URL from environment - using localhost since external URL has routing issues
-BASE_URL = "http://localhost:3000/api"
+# Get base URL from environment - using production URL to test user-reported issues
+BASE_URL = "https://haber-platform.preview.emergentagent.com/api"
 
 class NewsAPITester:
     def __init__(self):
