@@ -102,7 +102,12 @@ export default function AdminPanel() {
     setLoginLoading(true);
 
     try {
-      const response = await fetch('/api/auth/login', {
+      // Use localhost for API calls in production due to routing issues
+      const apiUrl = window.location.hostname === 'localhost' 
+        ? '/api/auth/login' 
+        : 'http://localhost:3000/api/auth/login';
+        
+      const response = await fetch(apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(loginForm),
