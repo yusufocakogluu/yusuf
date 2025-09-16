@@ -42,23 +42,7 @@ export default function HomePage() {
     try {
       setLoading(true);
       
-      // Fetch all data concurrently
-      const [
-        categoriesRes,
-        authorsRes,
-        breakingRes,
-        featuredRes,
-        recentRes,
-        liveStreamRes
-      ] = await Promise.all([
-        fetch('/api/categories'),
-        fetch('/api/authors'),
-        fetch('/api/news?breaking=true&limit=3'),
-        fetch('/api/news?featured=true&limit=6'),
-        fetch('/api/news?limit=8'),
-        fetch('/api/livestreams')
-      ]);
-
+      // Fetch all data using the new API client with fallbacks
       const [
         categoriesData,
         authorsData,
@@ -67,12 +51,12 @@ export default function HomePage() {
         recentData,
         liveStreamData
       ] = await Promise.all([
-        categoriesRes.json(),
-        authorsRes.json(),
-        breakingRes.json(),
-        featuredRes.json(),
-        recentRes.json(),
-        liveStreamRes.json()
+        apiClient.getCategories(),
+        apiClient.getAuthors(),
+        apiClient.getNews({ breaking: 'true', limit: 3 }),
+        apiClient.getNews({ featured: 'true', limit: 6 }),
+        apiClient.getNews({ limit: 8 }),
+        apiClient.getLiveStreams()
       ]);
 
       setCategories(categoriesData);
@@ -87,6 +71,7 @@ export default function HomePage() {
       
     } catch (error) {
       console.error('Error fetching data:', error);
+      // API client will automatically provide fallback data
     } finally {
       setLoading(false);
     }
