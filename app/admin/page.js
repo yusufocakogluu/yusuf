@@ -167,43 +167,43 @@ export default function AdminPanel() {
       
       // Fetch data based on active tab
       if (activeTab === 'dashboard') {
-        const statsRes = await fetch('/api/stats', { headers: getAuthHeaders() });
+        const statsRes = await makeApiCall('stats', { headers: getAuthHeaders() });
         if (statsRes.ok) {
           const statsData = await statsRes.json();
           setStats(statsData);
         }
       } else if (activeTab === 'news') {
-        const newsRes = await fetch('/api/news?status=all', { headers: getAuthHeaders() });
+        const newsRes = await makeApiCall('news?status=all', { headers: getAuthHeaders() });
         if (newsRes.ok) {
           const newsData = await newsRes.json();
           setNews(newsData.news || []);
         }
       } else if (activeTab === 'categories') {
-        const categoriesRes = await fetch('/api/categories', { headers: getAuthHeaders() });
+        const categoriesRes = await makeApiCall('categories', { headers: getAuthHeaders() });
         if (categoriesRes.ok) {
           const categoriesData = await categoriesRes.json();
           setCategories(categoriesData);
         }
       } else if (activeTab === 'authors') {
-        const authorsRes = await fetch('/api/authors', { headers: getAuthHeaders() });
+        const authorsRes = await makeApiCall('authors', { headers: getAuthHeaders() });
         if (authorsRes.ok) {
           const authorsData = await authorsRes.json();
           setAuthors(authorsData);
         }
       } else if (activeTab === 'comments') {
-        const commentsRes = await fetch('/api/comments?status=all', { headers: getAuthHeaders() });
+        const commentsRes = await makeApiCall('comments?status=all', { headers: getAuthHeaders() });
         if (commentsRes.ok) {
           const commentsData = await commentsRes.json();
           setComments(commentsData);
         }
       } else if (activeTab === 'horoscopes') {
-        const horoscopesRes = await fetch('/api/horoscopes', { headers: getAuthHeaders() });
+        const horoscopesRes = await makeApiCall('horoscopes', { headers: getAuthHeaders() });
         if (horoscopesRes.ok) {
           const horoscopesData = await horoscopesRes.json();
           setHoroscopes(horoscopesData);
         }
       } else if (activeTab === 'livestreams') {
-        const streamsRes = await fetch('/api/livestreams', { headers: getAuthHeaders() });
+        const streamsRes = await makeApiCall('livestreams', { headers: getAuthHeaders() });
         if (streamsRes.ok) {
           const streamsData = await streamsRes.json();
           setLiveStreams(streamsData);
@@ -213,8 +213,8 @@ export default function AdminPanel() {
       // Always fetch categories and authors for forms
       if (activeTab === 'news' || showForm) {
         const [categoriesRes, authorsRes] = await Promise.all([
-          fetch('/api/categories', { headers: getAuthHeaders() }),
-          fetch('/api/authors', { headers: getAuthHeaders() })
+          makeApiCall('categories', { headers: getAuthHeaders() }),
+          makeApiCall('authors', { headers: getAuthHeaders() })
         ]);
         
         if (categoriesRes.ok) {
