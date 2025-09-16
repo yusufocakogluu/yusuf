@@ -294,9 +294,9 @@ export default function AdminDemo() {
           <TabsContent value="authors" className="space-y-6">
             <div className="flex justify-between items-center">
               <h2 className="text-2xl font-bold">Yazar Yönetimi</h2>
-              <Button disabled>
+              <Button onClick={() => alert('Demo: Yeni yazar formu açılacak')}>
                 <Plus className="h-4 w-4 mr-2" />
-                Yeni Yazar (Demo)
+                Yeni Yazar
               </Button>
             </div>
 
