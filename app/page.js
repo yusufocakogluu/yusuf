@@ -78,90 +78,12 @@ export default function HomePage() {
   };
 
   const fetchHoroscope = async (sign) => {
-    // Static demo horoscope data due to API routing issues
-    const demoHoroscopes = {
-      koc: {
-        content: {
-          general: "Bugün enerjiniz yüksek! Yeni başlangıçlar için ideal bir gün. Cesaret ve kararlılığınızı ön plana çıkarın."
-        }
-      },
-      boga: {
-        content: {
-          general: "Sabırlı ve istikrarlı yaklaşımınız bugün size avantaj sağlayacak. Mali konularda dikkatli olun."
-        }
-      },
-      ikizler: {
-        content: {
-          general: "İletişim yeteneğiniz bugün ön planda. Yeni insanlarla tanışma fırsatı yakalayabilirsiniz."
-        }
-      },
-      yengec: {
-        content: {
-          general: "Duygusal zeka seviyeniz yüksek. Aile ve sevdiklerinizle vakit geçirmek size iyi gelecek."
-        }
-      },
-      aslan: {
-        content: {
-          general: "Liderlik özellikleriniz bugün dikkat çekecek. Yaratıcı projelerinizi hayata geçirin."
-        }
-      },
-      basak: {
-        content: {
-          general: "Detayları gözden kaçırmayan yapınız bugün işinize yarayacak. Sağlığınıza önem verin."
-        }
-      },
-      terazi: {
-        content: {
-          general: "Denge arayışınız bugün sonuç verecek. Estetik ve güzellik konularına ilginiz artacak."
-        }
-      },
-      akrep: {
-        content: {
-          general: "İçgörünüz kuvvetli. Gizli kalmış konular gün yüzüne çıkabilir. Dönüşüm zamanı."
-        }
-      },
-      yay: {
-        content: {
-          general: "Macera dolu bir gün sizi bekliyor. Uzak yerlerden haberler alabilirsiniz."
-        }
-      },
-      oglak: {
-        content: {
-          general: "Disiplinli yaklaşımınız meyvelerini verecek. Kariyerinizde önemli adımlar atabilirsiniz."
-        }
-      },
-      kova: {
-        content: {
-          general: "Yenilikçi fikirleriniz bugün takdir görecek. Teknoloji ile ilgili konularda şansınız yüksek."
-        }
-      },
-      balik: {
-        content: {
-          general: "Sezgileriniz güçlü. Sanatsal faaliyetler ve ruhsal gelişim için uygun bir gün."
-        }
-      }
-    };
-
     try {
-      // Try API first
-      const response = await fetch(`/api/horoscopes/${sign}`).catch(() => null);
-      if (response && response.ok) {
-        const data = await response.json();
-        setSelectedHoroscope({ sign, data });
-      } else {
-        // Fallback to demo data
-        const demoData = demoHoroscopes[sign];
-        if (demoData) {
-          setSelectedHoroscope({ sign, data: demoData });
-        }
-      }
+      const data = await apiClient.getHoroscope(sign);
+      setSelectedHoroscope({ sign, data });
     } catch (error) {
       console.error('Error fetching horoscope:', error);
-      // Use demo data as fallback
-      const demoData = demoHoroscopes[sign];
-      if (demoData) {
-        setSelectedHoroscope({ sign, data: demoData });
-      }
+      // API client handles fallback automatically
     }
   };
 
