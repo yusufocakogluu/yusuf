@@ -125,10 +125,6 @@ export default function AdminPanel() {
     e.preventDefault();
     setLoginLoading(true);
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
-    setLoginLoading(true);
-
     try {
       const response = await makeApiCall('auth/login', {
         method: 'POST',
