@@ -99,26 +99,32 @@ export default function AdminPanel() {
 
   // API helper function
   const makeApiCall = async (endpoint, options = {}) => {
-    const baseUrl = process.env.NODE_ENV === 'development' 
-      ? '' 
-      : '';  // Keep relative for production
-      
-    const url = `${baseUrl}/api/${endpoint}`;
+    // Try production URL first, fallback to localhost if needed
+    const baseUrls = [
+      '', // Relative URL (production)
+      'http://localhost:3000' // Localhost fallback
+    ];
     
-    try {
-      const response = await fetch(url, {
-        ...options,
-        headers: {
-          'Content-Type': 'application/json',
-          ...options.headers
-        }
-      });
-      
-      return response;
-    } catch (error) {
-      console.error('API call failed:', error);
-      throw error;
+    for (const baseUrl of baseUrls) {
+      try {
+        const url = `${baseUrl}/api/${endpoint}`;
+        
+        const response = await fetch(url, {
+          ...options,
+          headers: {
+            'Content-Type': 'application/json',
+            ...options.headers
+          }
+        });
+        
+        return response;
+      } catch (error) {
+        console.error(`API call failed for ${baseUrl}:`, error);
+        // Continue to next URL
+      }
     }
+    
+    throw new Error('All API endpoints failed');
   };
 
   const handleLogin = async (e) => {
