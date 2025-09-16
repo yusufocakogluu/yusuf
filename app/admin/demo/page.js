@@ -275,10 +275,10 @@ export default function AdminDemo() {
                         <h3 className="font-semibold">{category.name}</h3>
                       </div>
                       <div className="flex gap-2">
-                        <Button variant="outline" size="sm" disabled>
+                        <Button variant="outline" size="sm" onClick={() => alert('Demo: Kategori düzenleme formu açılacak')}>
                           <Edit className="h-4 w-4" />
                         </Button>
-                        <Button variant="outline" size="sm" disabled>
+                        <Button variant="outline" size="sm" onClick={() => alert('Demo: Kategori silinecek')}>
                           <Trash2 className="h-4 w-4" />
                         </Button>
                       </div>
