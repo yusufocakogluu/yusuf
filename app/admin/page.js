@@ -238,13 +238,13 @@ export default function AdminPanel() {
     try {
       setLoading(true);
       
-      const url = editingItem 
-        ? `/api/${resource}/${editingItem.id}`
-        : `/api/${resource}`;
+      const endpoint = editingItem 
+        ? `${resource}/${editingItem.id}`
+        : resource;
       
       const method = editingItem ? 'PUT' : 'POST';
       
-      const response = await fetch(url, {
+      const response = await makeApiCall(endpoint, {
         method,
         headers: getAuthHeaders(),
         body: JSON.stringify(formData),
@@ -270,7 +270,7 @@ export default function AdminPanel() {
     if (!confirm('Bu öğeyi silmek istediğinize emin misiniz?')) return;
 
     try {
-      const response = await fetch(`/api/${resource}/${id}`, {
+      const response = await makeApiCall(`${resource}/${id}`, {
         method: 'DELETE',
         headers: getAuthHeaders(),
       });
