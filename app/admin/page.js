@@ -302,7 +302,7 @@ export default function AdminPanel() {
     setFormData({});
   };
 
-  // Login form
+  // Login form with demo mode option
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
@@ -312,6 +312,13 @@ export default function AdminPanel() {
             <CardDescription>Yönetim paneline giriş yapın</CardDescription>
           </CardHeader>
           <CardContent>
+            <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+              <p className="text-yellow-800 text-sm">
+                <strong>Not:</strong> API routing problemi nedeniyle giriş yapılamıyor. 
+                Demo mode'u deneyin.
+              </p>
+            </div>
+            
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
                 <Label htmlFor="username">Kullanıcı Adı</Label>
@@ -336,7 +343,27 @@ export default function AdminPanel() {
               <Button type="submit" className="w-full" disabled={loginLoading}>
                 {loginLoading ? 'Giriş yapılıyor...' : 'Giriş Yap'}
               </Button>
+              
+              <div className="text-center">
+                <p className="text-sm text-muted-foreground mb-2">veya</p>
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  className="w-full"
+                  onClick={() => window.location.href = '/admin/demo'}
+                >
+                  🎭 Demo Mode'a Git
+                </Button>
+              </div>
             </form>
+            
+            <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+              <p className="text-blue-800 text-xs">
+                <strong>Demo bilgileri:</strong><br/>
+                Demo mode'da admin panelinin tüm özelliklerini test edebilirsiniz.
+                Giriş: admin/admin123 (API çalıştığında)
+              </p>
+            </div>
           </CardContent>
         </Card>
       </div>
