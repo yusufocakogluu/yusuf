@@ -294,6 +294,58 @@ export async function GET(request) {
       return NextResponse.json(comments);
     }
     
+    // Generate AI horoscopes
+    if (path === 'horoscopes/generate-all') {
+      const user = verifyToken(request);
+      if (!user) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      }
+      
+      const date = searchParams.get('date') ? new Date(searchParams.get('date')) : new Date();
+      date.setHours(0, 0, 0, 0);
+      
+      try {
+        const zodiacSigns = ['koc', 'boga', 'ikizler', 'yengec', 'aslan', 'basak', 
+                             'terazi', 'akrep', 'yay', 'oglak', 'kova', 'balik'];
+        
+        const generatedHoroscopes = [];
+        
+        for (const sign of zodiacSigns) {
+          // Check if horoscope already exists for this date
+          const existingHoroscope = await Horoscope.findOne({
+            zodiacSign: sign,
+            date: {
+              $gte: date,
+              $lt: new Date(date.getTime() + 24 * 60 * 60 * 1000)
+            }
+          });
+          
+          if (!existingHoroscope) {
+            // Generate new horoscope using AI
+            const horoscopeContent = await generateDailyHoroscope(sign, date);
+            
+            const horoscope = new Horoscope({
+              zodiacSign: sign,
+              date: date,
+              content: horoscopeContent
+            });
+            
+            await horoscope.save();
+            generatedHoroscopes.push(horoscope);
+          }
+        }
+        
+        return NextResponse.json({
+          message: `Generated ${generatedHoroscopes.length} new horoscopes`,
+          date: date.toISOString(),
+          generated: generatedHoroscopes.length
+        });
+      } catch (error) {
+        console.error('Error generating horoscopes:', error);
+        return NextResponse.json({ error: 'Failed to generate horoscopes' }, { status: 500 });
+      }
+    }
+
     // Horoscopes
     if (path === 'horoscopes') {
       const date = searchParams.get('date') || new Date().toISOString().split('T')[0];
