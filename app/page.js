@@ -122,40 +122,56 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="bg-primary text-primary-foreground">
+      <header className="bg-red-600 text-white shadow-lg">
         <div className="container mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              {/* Logo */}
+              {/* Modern Logo */}
               <div className="flex items-center gap-3">
-                <div className="bg-white p-2 rounded-lg shadow-lg">
-                  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="40" height="40" rx="8" fill="url(#gradient1)"/>
-                    <path d="M12 10h16c1.1 0 2 .9 2 2v16c0 1.1-.9 2-2 2H12c-1.1 0-2-.9-2-2V12c0-1.1.9-2 2-2z" fill="white"/>
-                    <path d="M15 18h10M15 22h6" stroke="url(#gradient2)" strokeWidth="2" strokeLinecap="round"/>
-                    <circle cx="18" cy="15" r="2" fill="url(#gradient2)"/>
-                    <path d="M26 26l-4-4" stroke="url(#gradient2)" strokeWidth="2" strokeLinecap="round"/>
+                <div className="bg-white p-2 rounded-xl shadow-xl">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    {/* Modern geometric design */}
+                    <rect width="48" height="48" rx="12" fill="url(#modernGradient1)"/>
+                    
+                    {/* Stylized "D" for Değişim */}
+                    <path d="M12 14h8c6 0 10 4 10 10s-4 10-10 10h-8V14z" fill="white"/>
+                    <path d="M16 18v12h4c3.5 0 6-2.5 6-6s-2.5-6-6-6h-4z" fill="url(#modernGradient2)"/>
+                    
+                    {/* News elements */}
+                    <rect x="32" y="16" width="8" height="2" rx="1" fill="white"/>
+                    <rect x="32" y="20" width="6" height="2" rx="1" fill="white"/>
+                    <rect x="32" y="24" width="8" height="2" rx="1" fill="white"/>
+                    <rect x="32" y="28" width="5" height="2" rx="1" fill="white"/>
+                    
+                    {/* Modern accent */}
+                    <circle cx="36" cy="36" r="3" fill="white"/>
+                    <circle cx="36" cy="36" r="1.5" fill="url(#modernGradient3)"/>
+                    
                     <defs>
-                      <linearGradient id="gradient1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                        <stop stopColor="#3B82F6"/>
-                        <stop offset="1" stopColor="#1E40AF"/>
+                      <linearGradient id="modernGradient1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                        <stop stopColor="#DC2626"/>
+                        <stop offset="1" stopColor="#B91C1C"/>
                       </linearGradient>
-                      <linearGradient id="gradient2" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-                        <stop stopColor="#3B82F6"/>
-                        <stop offset="1" stopColor="#1E40AF"/>
+                      <linearGradient id="modernGradient2" x1="16" y1="18" x2="26" y2="30" gradientUnits="userSpaceOnUse">
+                        <stop stopColor="#DC2626"/>
+                        <stop offset="1" stopColor="#7F1D1D"/>
+                      </linearGradient>
+                      <linearGradient id="modernGradient3" x1="34" y1="34" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                        <stop stopColor="#EF4444"/>
+                        <stop offset="1" stopColor="#DC2626"/>
                       </linearGradient>
                     </defs>
                   </svg>
                 </div>
                 <div>
-                  <h1 className="text-4xl font-bold">Değişim</h1>
-                  <p className="text-sm opacity-90">Modern Haber ve Medya Platformu</p>
+                  <h1 className="text-5xl font-black tracking-tight">DEĞİŞİM</h1>
+                  <p className="text-red-100 text-sm font-medium tracking-wide">Modern Haber Platformu</p>
                 </div>
               </div>
             </div>
             <div className="text-right">
-              <p className="text-sm opacity-90">{formatDate(new Date())}</p>
-              <p className="text-xs opacity-75">{formatTime(new Date())}</p>
+              <p className="text-red-100 text-sm font-medium">{formatDate(new Date())}</p>
+              <p className="text-red-200 text-xs">{formatTime(new Date())}</p>
             </div>
           </div>
         </div>
