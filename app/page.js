@@ -388,6 +388,84 @@ export default function HomePage() {
               </section>
             )}
 
+            {/* Otomatik Güncel Haberler */}
+            {!loadingExternal && Object.keys(externalNews).length > 0 && (
+              <section>
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center gap-2">
+                    <TrendingUp className="h-6 w-6 text-red-600" />
+                    <h2 className="text-3xl font-black text-red-600 tracking-tight">7/24 GÜNCEL HABERLER</h2>
+                    <div className="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold animate-pulse">
+                      CANLI
+                    </div>
+                  </div>
+                  <button 
+                    onClick={fetchExternalNews}
+                    className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors text-sm font-medium"
+                  >
+                    Haberleri Yenile
+                  </button>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {Object.entries(externalNews).map(([categoryKey, categoryData]) => {
+                    if (!categoryData.news || categoryData.news.length === 0) return null;
+                    
+                    const config = CATEGORY_CONFIG[categoryKey];
+                    const latestNews = categoryData.news[0]; // En son haber
+                    
+                    return (
+                      <Card key={categoryKey} className="hover:shadow-lg transition-shadow group border-l-4" style={{ borderLeftColor: config?.color }}>
+                        <CardHeader className="pb-3">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <span className="text-lg">{config?.icon}</span>
+                              <CardTitle className="text-lg" style={{ color: config?.color }}>
+                                {config?.name}
+                              </CardTitle>
+                            </div>
+                            <Badge variant="outline" className="text-xs">
+                              {categoryData.news.length} haber
+                            </Badge>
+                          </div>
+                        </CardHeader>
+                        <CardContent>
+                          {latestNews.featuredImage && (
+                            <img
+                              src={latestNews.featuredImage}
+                              alt={latestNews.title}
+                              className="w-full h-32 object-cover rounded-lg mb-3"
+                              onError={(e) => { e.target.style.display = 'none'; }}
+                            />
+                          )}
+                          
+                          <h3 className="font-bold text-sm mb-2 group-hover:text-red-600 transition-colors line-clamp-2">
+                            {latestNews.title}
+                          </h3>
+                          
+                          <p className="text-gray-600 text-xs mb-3 line-clamp-2">
+                            {latestNews.summary}
+                          </p>
+                          
+                          <div className="flex items-center justify-between text-xs text-gray-500 mb-3">
+                            <span>{latestNews.source || 'Haber Kaynağı'}</span>
+                            <span>{formatTime(latestNews.publishedAt || latestNews.createdAt)}</span>
+                          </div>
+                          
+                          <a 
+                            href={`/kategori/${categoryKey}`}
+                            className="block bg-red-600 text-white text-center py-2 rounded-lg hover:bg-red-700 transition-colors text-xs font-medium"
+                          >
+                            Tüm {config?.name} Haberlerini Gör →
+                          </a>
+                        </CardContent>
+                      </Card>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+
             {/* Recent News */}
             <section>
               <h2 className="text-2xl font-bold mb-4">Son Haberler</h2>
