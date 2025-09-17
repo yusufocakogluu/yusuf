@@ -35,9 +35,30 @@ export default function HomePage() {
   const [selectedHoroscope, setSelectedHoroscope] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  const [externalNews, setExternalNews] = useState({});
+  const [loadingExternal, setLoadingExternal] = useState(false);
+
   useEffect(() => {
     fetchHomeData();
+    fetchExternalNews();
   }, []);
+
+  const fetchExternalNews = async () => {
+    try {
+      setLoadingExternal(true);
+      
+      // Her kategoriden 3'er haber al
+      const allNewsResponse = await fetch('/api/external-news/all?limit=3');
+      if (allNewsResponse.ok) {
+        const externalData = await allNewsResponse.json();
+        setExternalNews(externalData);
+      }
+    } catch (error) {
+      console.error('Error fetching external news:', error);
+    } finally {
+      setLoadingExternal(false);
+    }
+  };
 
   const fetchHomeData = async () => {
     try {
