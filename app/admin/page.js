@@ -272,6 +272,27 @@ export default function AdminPanel() {
       <div className="min-h-screen bg-background flex items-center justify-center">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <div className="bg-primary p-2 rounded-lg shadow-lg">
+                <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="40" height="40" rx="8" fill="url(#login-gradient1)"/>
+                  <path d="M12 10h16c1.1 0 2 .9 2 2v16c0 1.1-.9 2-2 2H12c-1.1 0-2-.9-2-2V12c0-1.1.9-2 2-2z" fill="white"/>
+                  <path d="M15 18h10M15 22h6" stroke="url(#login-gradient2)" strokeWidth="2" strokeLinecap="round"/>
+                  <circle cx="18" cy="15" r="2" fill="url(#login-gradient2)"/>
+                  <path d="M26 26l-4-4" stroke="url(#login-gradient2)" strokeWidth="2" strokeLinecap="round"/>
+                  <defs>
+                    <linearGradient id="login-gradient1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#FFFFFF"/>
+                      <stop offset="1" stopColor="#F8FAFC"/>
+                    </linearGradient>
+                    <linearGradient id="login-gradient2" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#3B82F6"/>
+                      <stop offset="1" stopColor="#1E40AF"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
             <CardTitle className="text-2xl">Değişim Admin</CardTitle>
             <CardDescription>Yönetim paneline giriş yapın</CardDescription>
           </CardHeader>
