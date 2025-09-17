@@ -295,6 +295,79 @@ export async function GET(request) {
       return NextResponse.json(comments);
     }
     
+    // News Cron Management (Admin only)
+    if (path === 'admin/news-cron/status') {
+      const user = verifyToken(request);
+      if (!user) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      }
+      
+      try {
+        // Import dynamically to avoid server startup issues
+        const { newsCronManager } = await import('../../../lib/news-cron.js');
+        const status = newsCronManager.getStatus();
+        return NextResponse.json(status);
+      } catch (error) {
+        console.error('Error getting cron status:', error);
+        return NextResponse.json({ error: 'Failed to get cron status' }, { status: 500 });
+      }
+    }
+    
+    if (path === 'admin/news-cron/start') {
+      const user = verifyToken(request);
+      if (!user) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      }
+      
+      try {
+        const { newsCronManager } = await import('../../../lib/news-cron.js');
+        newsCronManager.start();
+        const status = newsCronManager.getStatus();
+        return NextResponse.json({ message: 'Cron jobs started', status });
+      } catch (error) {
+        console.error('Error starting cron:', error);
+        return NextResponse.json({ error: 'Failed to start cron jobs' }, { status: 500 });
+      }
+    }
+    
+    if (path === 'admin/news-cron/stop') {
+      const user = verifyToken(request);
+      if (!user) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      }
+      
+      try {
+        const { newsCronManager } = await import('../../../lib/news-cron.js');
+        newsCronManager.stop();
+        const status = newsCronManager.getStatus();
+        return NextResponse.json({ message: 'Cron jobs stopped', status });
+      } catch (error) {
+        console.error('Error stopping cron:', error);
+        return NextResponse.json({ error: 'Failed to stop cron jobs' }, { status: 500 });
+      }
+    }
+    
+    if (path === 'admin/news-cron/trigger') {
+      const user = verifyToken(request);
+      if (!user) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      }
+      
+      const category = searchParams.get('category');
+      
+      try {
+        const { newsCronManager } = await import('../../../lib/news-cron.js');
+        const result = await newsCronManager.triggerUpdate(category || null);
+        return NextResponse.json({ 
+          message: category ? `${category} updated` : 'All categories updated',
+          result 
+        });
+      } catch (error) {
+        console.error('Error triggering update:', error);
+        return NextResponse.json({ error: 'Failed to trigger update' }, { status: 500 });
+      }
+    }
+
     // External News API - Otomatik Haber Çekme
     if (path === 'external-news/categories') {
       try {
