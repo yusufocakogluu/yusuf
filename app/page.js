@@ -512,42 +512,50 @@ export default function HomePage() {
       </div>
 
       {/* Footer */}
-      <footer className="bg-secondary mt-16">
+      <footer className="bg-gray-900 text-white mt-16">
         <div className="container mx-auto px-4 py-8">
           <div className="grid md:grid-cols-4 gap-8">
             <div>
               <div className="flex items-center gap-3 mb-4">
-                <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="40" height="40" rx="8" fill="url(#footer-gradient1)"/>
-                  <path d="M12 10h16c1.1 0 2 .9 2 2v16c0 1.1-.9 2-2 2H12c-1.1 0-2-.9-2-2V12c0-1.1.9-2 2-2z" fill="white"/>
-                  <path d="M15 18h10M15 22h6" stroke="url(#footer-gradient2)" strokeWidth="2" strokeLinecap="round"/>
-                  <circle cx="18" cy="15" r="2" fill="url(#footer-gradient2)"/>
-                  <path d="M26 26l-4-4" stroke="url(#footer-gradient2)" strokeWidth="2" strokeLinecap="round"/>
+                <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="48" height="48" rx="12" fill="url(#footerModernGradient1)"/>
+                  <path d="M12 14h8c6 0 10 4 10 10s-4 10-10 10h-8V14z" fill="white"/>
+                  <path d="M16 18v12h4c3.5 0 6-2.5 6-6s-2.5-6-6-6h-4z" fill="url(#footerModernGradient2)"/>
+                  <rect x="32" y="16" width="8" height="2" rx="1" fill="white"/>
+                  <rect x="32" y="20" width="6" height="2" rx="1" fill="white"/>
+                  <rect x="32" y="24" width="8" height="2" rx="1" fill="white"/>
+                  <rect x="32" y="28" width="5" height="2" rx="1" fill="white"/>
+                  <circle cx="36" cy="36" r="3" fill="white"/>
+                  <circle cx="36" cy="36" r="1.5" fill="url(#footerModernGradient3)"/>
                   <defs>
-                    <linearGradient id="footer-gradient1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                      <stop stopColor="#3B82F6"/>
-                      <stop offset="1" stopColor="#1E40AF"/>
+                    <linearGradient id="footerModernGradient1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#DC2626"/>
+                      <stop offset="1" stopColor="#B91C1C"/>
                     </linearGradient>
-                    <linearGradient id="footer-gradient2" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-                      <stop stopColor="#3B82F6"/>
-                      <stop offset="1" stopColor="#1E40AF"/>
+                    <linearGradient id="footerModernGradient2" x1="16" y1="18" x2="26" y2="30" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#DC2626"/>
+                      <stop offset="1" stopColor="#7F1D1D"/>
+                    </linearGradient>
+                    <linearGradient id="footerModernGradient3" x1="34" y1="34" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#EF4444"/>
+                      <stop offset="1" stopColor="#DC2626"/>
                     </linearGradient>
                   </defs>
                 </svg>
-                <h3 className="font-bold text-lg">Değişim</h3>
+                <h3 className="font-black text-xl text-white">DEĞİŞİM</h3>
               </div>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-gray-400 text-sm leading-relaxed">
                 Modern haber ve medya platformu. Güncel haberler, canlı yayın ve daha fazlası.
               </p>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">Kategoriler</h4>
+              <h4 className="font-bold mb-4 text-red-400">Kategoriler</h4>
               <div className="space-y-2">
                 {categories.slice(0, 5).map((category) => (
                   <a
                     key={category.id}
                     href={`/kategori/${category.slug}`}
-                    className="block text-sm text-muted-foreground hover:text-foreground"
+                    className="block text-sm text-gray-300 hover:text-red-400 transition-colors"
                   >
                     {category.name}
                   </a>
@@ -555,30 +563,30 @@ export default function HomePage() {
               </div>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">Hızlı Bağlantılar</h4>
+              <h4 className="font-bold mb-4 text-red-400">Hızlı Bağlantılar</h4>
               <div className="space-y-2">
-                <a href="/hakkimizda" className="block text-sm text-muted-foreground hover:text-foreground">
+                <a href="/hakkimizda" className="block text-sm text-gray-300 hover:text-red-400 transition-colors">
                   Hakkımızda
                 </a>
-                <a href="/iletisim" className="block text-sm text-muted-foreground hover:text-foreground">
+                <a href="/iletisim" className="block text-sm text-gray-300 hover:text-red-400 transition-colors">
                   İletişim
                 </a>
-                <a href="/gizlilik" className="block text-sm text-muted-foreground hover:text-foreground">
+                <a href="/gizlilik" className="block text-sm text-gray-300 hover:text-red-400 transition-colors">
                   Gizlilik Politikası
                 </a>
               </div>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">İletişim</h4>
-              <div className="space-y-2 text-sm text-muted-foreground">
+              <h4 className="font-bold mb-4 text-red-400">İletişim</h4>
+              <div className="space-y-2 text-sm text-gray-300">
                 <p>Email: info@degisim.com</p>
                 <p>Telefon: +90 555 123 45 67</p>
                 <p>Adres: İstanbul, Türkiye</p>
               </div>
             </div>
           </div>
-          <Separator className="my-8" />
-          <div className="text-center text-sm text-muted-foreground">
+          <Separator className="my-8 bg-gray-700" />
+          <div className="text-center text-sm text-gray-400">
             <p>&copy; 2024 Değişim. Tüm hakları saklıdır.</p>
           </div>
         </div>
