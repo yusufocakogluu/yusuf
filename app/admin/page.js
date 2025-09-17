@@ -359,46 +359,54 @@ export default function AdminPanel() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b bg-card">
+      <header className="border-b bg-white shadow-sm">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              {/* Logo */}
+              {/* Modern Logo */}
               <div className="flex items-center gap-3">
-                <div className="bg-primary p-1.5 rounded-lg shadow-lg">
-                  <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="40" height="40" rx="8" fill="url(#gradient1)"/>
-                    <path d="M12 10h16c1.1 0 2 .9 2 2v16c0 1.1-.9 2-2 2H12c-1.1 0-2-.9-2-2V12c0-1.1.9-2 2-2z" fill="white"/>
-                    <path d="M15 18h10M15 22h6" stroke="url(#gradient2)" strokeWidth="2" strokeLinecap="round"/>
-                    <circle cx="18" cy="15" r="2" fill="url(#gradient2)"/>
-                    <path d="M26 26l-4-4" stroke="url(#gradient2)" strokeWidth="2" strokeLinecap="round"/>
+                <div className="bg-red-600 p-2 rounded-xl shadow-lg">
+                  <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="48" height="48" rx="12" fill="url(#adminModernGradient1)"/>
+                    <path d="M12 14h8c6 0 10 4 10 10s-4 10-10 10h-8V14z" fill="white"/>
+                    <path d="M16 18v12h4c3.5 0 6-2.5 6-6s-2.5-6-6-6h-4z" fill="url(#adminModernGradient2)"/>
+                    <rect x="32" y="16" width="8" height="2" rx="1" fill="white"/>
+                    <rect x="32" y="20" width="6" height="2" rx="1" fill="white"/>
+                    <rect x="32" y="24" width="8" height="2" rx="1" fill="white"/>
+                    <rect x="32" y="28" width="5" height="2" rx="1" fill="white"/>
+                    <circle cx="36" cy="36" r="3" fill="white"/>
+                    <circle cx="36" cy="36" r="1.5" fill="url(#adminModernGradient3)"/>
                     <defs>
-                      <linearGradient id="gradient1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                      <linearGradient id="adminModernGradient1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
                         <stop stopColor="#FFFFFF"/>
                         <stop offset="1" stopColor="#F8FAFC"/>
                       </linearGradient>
-                      <linearGradient id="gradient2" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-                        <stop stopColor="#3B82F6"/>
-                        <stop offset="1" stopColor="#1E40AF"/>
+                      <linearGradient id="adminModernGradient2" x1="16" y1="18" x2="26" y2="30" gradientUnits="userSpaceOnUse">
+                        <stop stopColor="#DC2626"/>
+                        <stop offset="1" stopColor="#7F1D1D"/>
+                      </linearGradient>
+                      <linearGradient id="adminModernGradient3" x1="34" y1="34" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                        <stop stopColor="#EF4444"/>
+                        <stop offset="1" stopColor="#DC2626"/>
                       </linearGradient>
                     </defs>
                   </svg>
                 </div>
                 <div>
-                  <h1 className="text-2xl font-bold">Değişim Admin</h1>
-                  <Badge variant="secondary">v1.0</Badge>
+                  <h1 className="text-2xl font-black text-red-600">DEĞİŞİM ADMIN</h1>
+                  <Badge variant="outline" className="border-red-600 text-red-600">v1.0</Badge>
                 </div>
               </div>
             </div>
             <div className="flex items-center gap-4">
-              <span className="text-sm text-muted-foreground">
+              <span className="text-sm text-gray-600 font-medium">
                 Hoş geldin, {user?.username}
               </span>
-              <Button variant="outline" size="sm" onClick={() => window.open('/', '_blank')}>
+              <Button variant="outline" size="sm" onClick={() => window.open('/', '_blank')} className="border-red-600 text-red-600 hover:bg-red-50">
                 <Eye className="h-4 w-4 mr-2" />
                 Siteyi Görüntüle
               </Button>
-              <Button variant="outline" size="sm" onClick={handleLogout}>
+              <Button variant="outline" size="sm" onClick={handleLogout} className="border-gray-300 hover:border-red-600 hover:text-red-600">
                 <LogOut className="h-4 w-4 mr-2" />
                 Çıkış
               </Button>
