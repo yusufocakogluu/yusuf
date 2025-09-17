@@ -165,6 +165,26 @@ export default function HomePage() {
       <nav className="bg-secondary">
         <div className="container mx-auto px-4">
           <div className="flex items-center space-x-8 py-4">
+            {/* Small logo for navigation */}
+            <div className="flex items-center gap-2">
+              <svg width="24" height="24" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="40" rx="8" fill="url(#nav-gradient1)"/>
+                <path d="M12 10h16c1.1 0 2 .9 2 2v16c0 1.1-.9 2-2 2H12c-1.1 0-2-.9-2-2V12c0-1.1.9-2 2-2z" fill="white"/>
+                <path d="M15 18h10M15 22h6" stroke="url(#nav-gradient2)" strokeWidth="2" strokeLinecap="round"/>
+                <circle cx="18" cy="15" r="2" fill="url(#nav-gradient2)"/>
+                <path d="M26 26l-4-4" stroke="url(#nav-gradient2)" strokeWidth="2" strokeLinecap="round"/>
+                <defs>
+                  <linearGradient id="nav-gradient1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#3B82F6"/>
+                    <stop offset="1" stopColor="#1E40AF"/>
+                  </linearGradient>
+                  <linearGradient id="nav-gradient2" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#3B82F6"/>
+                    <stop offset="1" stopColor="#1E40AF"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
             <a href="/" className="font-semibold text-secondary-foreground hover:text-primary">
               Ana Sayfa
             </a>
