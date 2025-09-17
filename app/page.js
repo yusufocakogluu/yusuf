@@ -489,7 +489,26 @@ export default function HomePage() {
         <div className="container mx-auto px-4 py-8">
           <div className="grid md:grid-cols-4 gap-8">
             <div>
-              <h3 className="font-bold text-lg mb-4">Değişim</h3>
+              <div className="flex items-center gap-3 mb-4">
+                <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="40" height="40" rx="8" fill="url(#footer-gradient1)"/>
+                  <path d="M12 10h16c1.1 0 2 .9 2 2v16c0 1.1-.9 2-2 2H12c-1.1 0-2-.9-2-2V12c0-1.1.9-2 2-2z" fill="white"/>
+                  <path d="M15 18h10M15 22h6" stroke="url(#footer-gradient2)" strokeWidth="2" strokeLinecap="round"/>
+                  <circle cx="18" cy="15" r="2" fill="url(#footer-gradient2)"/>
+                  <path d="M26 26l-4-4" stroke="url(#footer-gradient2)" strokeWidth="2" strokeLinecap="round"/>
+                  <defs>
+                    <linearGradient id="footer-gradient1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#3B82F6"/>
+                      <stop offset="1" stopColor="#1E40AF"/>
+                    </linearGradient>
+                    <linearGradient id="footer-gradient2" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#3B82F6"/>
+                      <stop offset="1" stopColor="#1E40AF"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <h3 className="font-bold text-lg">Değişim</h3>
+              </div>
               <p className="text-sm text-muted-foreground">
                 Modern haber ve medya platformu. Güncel haberler, canlı yayın ve daha fazlası.
               </p>
