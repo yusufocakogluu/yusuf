@@ -234,15 +234,20 @@ export default function HomePage() {
             <a href="/" className="font-bold text-red-600 hover:text-red-700 transition-colors">
               Ana Sayfa
             </a>
-            {categories.slice(0, 6).map((category) => (
-              <a
-                key={category.id}
-                href={`/kategori/${category.slug}`}
-                className="text-gray-700 hover:text-red-600 transition-colors font-medium"
-              >
-                {category.name}
-              </a>
-            ))}
+            {/* Otomatik Haber Kategorileri */}
+            {Object.entries(NEWS_CATEGORIES).slice(0, 6).map(([key, value]) => {
+              const config = CATEGORY_CONFIG[value];
+              return (
+                <a
+                  key={value}
+                  href={`/kategori/${value}`}
+                  className="text-gray-700 hover:text-red-600 transition-colors font-medium flex items-center gap-1"
+                >
+                  <span className="text-sm">{config?.icon}</span>
+                  {config?.name}
+                </a>
+              );
+            })}
             <a href="/admin" className="text-gray-700 hover:text-red-600 transition-colors font-medium">
               Yönetim
             </a>
