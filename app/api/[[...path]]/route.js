@@ -4,6 +4,7 @@ import { v4 as uuidv4 } from 'uuid';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { generateDailyHoroscope, generateAllDailyHoroscopes } from '../../../lib/horoscope-ai.js';
+import { newsAggregator, NEWS_CATEGORIES, CATEGORY_CONFIG } from '../../../lib/news-aggregator.js';
 
 // MongoDB connection
 const connectDB = async () => {
