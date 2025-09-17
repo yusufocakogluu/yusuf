@@ -342,8 +342,32 @@ export default function AdminPanel() {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <h1 className="text-2xl font-bold">Değişim Admin</h1>
-              <Badge variant="secondary">v1.0</Badge>
+              {/* Logo */}
+              <div className="flex items-center gap-3">
+                <div className="bg-primary p-1.5 rounded-lg shadow-lg">
+                  <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="url(#gradient1)"/>
+                    <path d="M12 10h16c1.1 0 2 .9 2 2v16c0 1.1-.9 2-2 2H12c-1.1 0-2-.9-2-2V12c0-1.1.9-2 2-2z" fill="white"/>
+                    <path d="M15 18h10M15 22h6" stroke="url(#gradient2)" strokeWidth="2" strokeLinecap="round"/>
+                    <circle cx="18" cy="15" r="2" fill="url(#gradient2)"/>
+                    <path d="M26 26l-4-4" stroke="url(#gradient2)" strokeWidth="2" strokeLinecap="round"/>
+                    <defs>
+                      <linearGradient id="gradient1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                        <stop stopColor="#FFFFFF"/>
+                        <stop offset="1" stopColor="#F8FAFC"/>
+                      </linearGradient>
+                      <linearGradient id="gradient2" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                        <stop stopColor="#3B82F6"/>
+                        <stop offset="1" stopColor="#1E40AF"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+                <div>
+                  <h1 className="text-2xl font-bold">Değişim Admin</h1>
+                  <Badge variant="secondary">v1.0</Badge>
+                </div>
+              </div>
             </div>
             <div className="flex items-center gap-4">
               <span className="text-sm text-muted-foreground">
