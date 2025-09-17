@@ -295,6 +295,68 @@ export async function GET(request) {
       return NextResponse.json(comments);
     }
     
+    // External News API - Otomatik Haber Çekme
+    if (path === 'external-news/categories') {
+      try {
+        const categories = Object.entries(CATEGORY_CONFIG).map(([key, config]) => ({
+          id: key,
+          name: config.name,
+          color: config.color,
+          icon: config.icon,
+          slug: key
+        }));
+        return NextResponse.json(categories);
+      } catch (error) {
+        console.error('Error fetching news categories:', error);
+        return NextResponse.json({ error: 'Failed to fetch categories' }, { status: 500 });
+      }
+    }
+    
+    if (path.startsWith('external-news/')) {
+      const parts = path.split('/');
+      const category = parts[1]; // external-news/dunya -> dunya
+      
+      if (Object.values(NEWS_CATEGORIES).includes(category)) {
+        const page = parseInt(searchParams.get('page')) || 1;
+        const limit = parseInt(searchParams.get('limit')) || 10;
+        
+        try {
+          const result = await newsAggregator.getNewsByCategory(category, { page, limit });
+          return NextResponse.json(result);
+        } catch (error) {
+          console.error(`Error fetching external news for ${category}:`, error);
+          return NextResponse.json({ error: 'Failed to fetch external news' }, { status: 500 });
+        }
+      }
+    }
+    
+    if (path === 'external-news/all') {
+      const limit = parseInt(searchParams.get('limit')) || 5;
+      
+      try {
+        const allNews = await newsAggregator.getAllCategoryNews({ limit });
+        return NextResponse.json(allNews);
+      } catch (error) {
+        console.error('Error fetching all external news:', error);
+        return NextResponse.json({ error: 'Failed to fetch all external news' }, { status: 500 });
+      }
+    }
+    
+    if (path === 'external-news/refresh') {
+      try {
+        newsAggregator.clearCache();
+        const allNews = await newsAggregator.getAllCategoryNews({ limit: 5 });
+        return NextResponse.json({ 
+          message: 'News refreshed successfully',
+          timestamp: new Date().toISOString(),
+          categories: Object.keys(allNews)
+        });
+      } catch (error) {
+        console.error('Error refreshing external news:', error);
+        return NextResponse.json({ error: 'Failed to refresh news' }, { status: 500 });
+      }
+    }
+
     // Generate AI horoscopes
     if (path === 'horoscopes/generate-all') {
       const user = verifyToken(request);
