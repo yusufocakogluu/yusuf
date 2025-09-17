@@ -333,16 +333,16 @@ export default function AdminPanel() {
                   required
                 />
               </div>
-              <Button type="submit" className="w-full" disabled={loginLoading}>
+              <Button type="submit" className="w-full bg-red-600 hover:bg-red-700 text-white" disabled={loginLoading}>
                 {loginLoading ? 'Giriş yapılıyor...' : 'Giriş Yap'}
               </Button>
               
               <div className="text-center">
-                <p className="text-sm text-muted-foreground mb-2">veya</p>
+                <p className="text-sm text-gray-500 mb-2">veya</p>
                 <Button 
                   type="button" 
                   variant="outline" 
-                  className="w-full"
+                  className="w-full border-red-600 text-red-600 hover:bg-red-50"
                   onClick={() => window.location.href = '/admin/demo'}
                 >
                   🎭 Demo Mode'a Git
