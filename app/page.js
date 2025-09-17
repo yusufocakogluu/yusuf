@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Calendar, Clock, Eye, User, Play, Star, TrendingUp } from 'lucide-react';
 import apiClient from '../lib/api-client';
+import { newsAggregator, NEWS_CATEGORIES, CATEGORY_CONFIG } from '../lib/news-aggregator';
 
 // Turkish zodiac signs
 const ZODIAC_SIGNS = [
