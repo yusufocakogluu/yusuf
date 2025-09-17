@@ -236,30 +236,33 @@ export default function HomePage() {
             {breakingNews.length > 0 && (
               <section>
                 <div className="flex items-center gap-2 mb-4">
-                  <TrendingUp className="h-5 w-5 text-red-500" />
-                  <h2 className="text-2xl font-bold text-red-500">Son Dakika</h2>
+                  <TrendingUp className="h-6 w-6 text-red-600" />
+                  <h2 className="text-3xl font-black text-red-600 tracking-tight">SON DAKİKA</h2>
+                  <div className="bg-red-600 text-white px-3 py-1 rounded-full text-xs font-bold animate-pulse">
+                    CANLI
+                  </div>
                 </div>
                 <div className="grid gap-4">
                   {breakingNews.map((news) => (
-                    <Card key={news.id} className="border-l-4 border-l-red-500">
-                      <CardContent className="p-4">
+                    <Card key={news.id} className="border-l-4 border-l-red-600 shadow-lg hover:shadow-xl transition-shadow">
+                      <CardContent className="p-6">
                         <div className="flex items-start gap-4">
                           {news.featuredImage && (
                             <img
                               src={news.featuredImage}
                               alt={news.title}
-                              className="w-24 h-24 object-cover rounded"
+                              className="w-32 h-32 object-cover rounded-lg shadow-md"
                             />
                           )}
                           <div className="flex-1">
-                            <h3 className="font-bold text-lg mb-2 hover:text-primary cursor-pointer">
+                            <h3 className="font-black text-xl mb-3 text-gray-900 hover:text-red-600 cursor-pointer transition-colors">
                               {news.title}
                             </h3>
-                            <p className="text-muted-foreground text-sm mb-2">
+                            <p className="text-gray-600 text-sm mb-3 leading-relaxed">
                               {news.summary || news.content.substring(0, 150) + '...'}
                             </p>
-                            <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                              <span className="flex items-center gap-1">
+                            <div className="flex items-center gap-4 text-xs text-gray-500">
+                              <span className="flex items-center gap-1 font-medium">
                                 <User className="h-3 w-3" />
                                 {news.author}
                               </span>
